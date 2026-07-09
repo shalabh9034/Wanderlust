@@ -1,0 +1,96 @@
+<% layout('/layouts/boilerplate.ejs') -%>
+<div id="filters">
+        <a class="filter T" href="/listings">
+            <i class="fa-solid fa-fire"></i>
+            <p>Trending</p>
+        </a>
+        <a class="filter"  href="/listings?category=Room">
+            <i class="fa-solid fa-bed"></i>
+            <p>Rooms</p>
+        </a>
+        <a class="filter"  href="/listings?category=Iconic City">
+            <i class="fa-solid fa-city"></i>
+            <p>Iconic Cities</p>
+        </a>
+
+        <a class="filter"  href="/listings?category=Mountain">
+            <i class="fa-solid fa-mountain"></i>
+            <p>Mountains</p>
+        </a>
+
+        <a class="filter"  href="/listings?category=Castle">
+            <i class="fa-brands fa-fort-awesome"></i>
+            <p>Castles</p>
+        </a>
+
+        <a class="filter"  href="/listings?category=Pool">
+            <i class="fa-solid fa-person-swimming"></i>
+            <p>Amazing Pools</p>
+        </a>
+
+        <a class="filter"  href="/listings?category=Camping">
+            <i class="fa-solid fa-campground"></i>
+            <p>Camping</p>
+        </a>
+
+        <a class="filter"  href="/listings?category=Villa">
+            <i class="fa-solid fa-building-columns"></i>
+            <p>Villa</p>
+        </a>
+
+        <a class="filter"  href="/listings?category=Arctic">
+            <i class="fa-regular fa-snowflake"></i>
+            <p>Arctic</p>
+        </a>
+        <a class="filter"  href="/listings?category=Domes">
+            <i class="fa-solid fa-igloo"></i>
+            <p>Domes</p>
+        </a>
+        <a class="filter"  href="/listings?category=Parks">
+            <i class="fa-solid fa-tree"></i>
+            <p>Parks</p>
+        </a>
+        <div class="class-toggle">
+            <div class="form-check form-switch form-check-reverse">
+                <label class="form-check-label" for="switchCheckDefault"  >Display total after Taxes</label>
+                <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+            </div>
+        </div>
+</div>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 listings-grid">
+
+    <% if (allListing.length > 0) { %>
+
+        <% for (let listing of allListing) { %>
+
+            <a href="/listings/<%= listing._id %>" class="listing-link col">
+                <div class="card index-card">
+                    <img src="<%= listing.image.url %>" class="card-img-top all-img" alt="listing_image">
+                    <div class="card-img-overlay"></div>
+
+                    <div class="card-body index-body">
+                        <p class="card-text">
+                            <b><%= listing.title %></b>
+                            <br>
+                            &#8377; <%= listing.price.toLocaleString("en-IN") %> / night
+                            &nbsp;&nbsp;
+                            <i class="tax-switch off">+18% GST</i>
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+        <% } %>
+
+    <% } else { %>
+
+        <div class="col-12">
+            <div class="alert alert-danger text-center" role="alert">
+                No Listings Found!
+            </div>
+        </div>
+
+    <% } %>
+
+</div>
+<script src="/js/script3.js"></script>

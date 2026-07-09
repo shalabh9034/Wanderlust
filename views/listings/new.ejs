@@ -1,0 +1,60 @@
+<% layout('/layouts/boilerplate.ejs') -%>
+    <div class="row ">
+        <div class="col-12 col-md-10 col-lg-8 mx-auto">
+            <h3 class="mt-3">Create a New Listing</h3>
+            <form method="post" action="/listings" class="needs-validation" enctype="multipart/form-data" novalidate>
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" placeholder="Add a catchy title" name="Listing[title]" id="title" class="form-control" required>
+                    <div class="invalid-feedback">Title is Required</div>
+                    
+                </div>
+                <div class="mb-3">
+                    <label for="desc" class="form-label">Description</label>
+                    <textarea name="Listing[description]" id="desc" class="form-control listing-description-input" rows="5" required></textarea>
+                    <div class="invalid-feedback">Description is Required</div>
+                </div>
+                <div class="mb-3">
+                    <label  class="form-label" for="img">Upload Image </label>
+                    <input type="file"  name="Listing[image][url]" id="img" class="form-control" required>
+                    
+                </div>
+                <div class="mb-3">
+                    <label  class="form-label" for="category" >Category</label>
+                    <select class="form-select"  id="category" name="Listing[category]" required>
+                    <option value="Room" selected>Room</option>
+                    <option value="Iconic City">iconic City</option>
+                    <option value="Castle">Castle</option>
+                     <option value="Mountain">Mountain</option>
+                    <option value="Pool">Pool</option>
+                    <option value="Camping">Camping</option>
+                    <option value="Villa">Villa</option>
+                    <option value="Arctic">Arctic</option>
+                    <option value="Parks">Park</option>
+                    <option value="Domes">Domes</option>
+                    </select>
+                </div>
+                <div class="row mb-3">
+                    <div class="price col-md-4">
+                        <label for="price" class="form-label">Price</label>
+                        <input type="text" placeholder="1200" name="Listing[price]" id="price" class="form-control" required>
+                        <div class="invalid-feedback">Price should be valid!</div> 
+                    </div>
+                    <div class="country col-md-8">
+                        <label for="country" class="form-label">Country</label>
+                        <input type="text" name="Listing[country]" id="country" placeholder="India"  class="form-control" required>
+                        <div class="invalid-feedback">Country name should be valid!</div>
+                    </div>
+
+                </div>
+                <div class="mb-3">
+                    <label   class="form-label" for="location">Location</label>
+                    <input type="text"  name="Listing[location]" id="location" placeholder="Sonipat,Haryana" class="form-control" required >
+                    <div class="invalid-feedback">Location should be valid!</div>
+                </div>
+                
+                <button class="btn btn-dark btn-color mt-3 mb-3">Add </button>
+            </form>
+        </div>
+
+    </div>

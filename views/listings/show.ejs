@@ -1,0 +1,264 @@
+<% layout('/layouts/boilerplate.ejs') -%>
+<script>
+    const mapToken="<%=process.env.MAP_TOKEN%>";
+    const listing= <%-JSON.stringify(listing)%>;
+</script>
+<div class="row">
+    <div class="col-12 col-lg-8 mx-auto mt-3">
+        <h3><%= listing.title %></h3>
+
+        <div class="card show-card">
+            <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing-image">
+
+            <div class="card-body show-body">
+                <div class="row g-4 g-lg-5 align-items-start show-content">
+                    <div class="col-12 col-lg-7">
+                        <div class="listing-info">
+                            <div class="listing-host-row">
+                                <div>
+                                    <p class="listing-eyebrow">Hosted by</p>
+                                    <h5>@<%= listing.owner.username %></h5>
+                                </div>
+                                <div class="host-avatar">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <div class="listing-detail-list">
+                                <div class="listing-detail-item">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <div>
+                                        <h6>Location</h6>
+                                        <p><%= listing.location %>, <%= listing.country %></p>
+                                    </div>
+                                </div>
+                                <div class="listing-detail-item">
+                                    <i class="fa-solid fa-tag"></i>
+                                    <div>
+                                        <h6>Price</h6>
+                                        <p>&#8377; <%= listing.price.toLocaleString("en-IN") %> per night</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <div class="listing-about">
+                                <h5>About this place</h5>
+                                <p class="card-text listing-description"><%= listing.description %></p>
+                            </div>
+                        </div>
+
+                        <% if (currUser && listing.owner._id.equals(currUser._id)) { %>
+                            <div class="owner-actions">
+                                <form method="get" action="/listings/<%= id %>/edit" class="show-btn">
+                                    <button class="btn btn-dark edit-btn">Edit</button>
+                                </form>
+
+                                <form method="post" action="/listings/<%= id %>?_method=delete" class="show-btn">
+                                    <button class="btn btn-dark delete-btn">Delete</button>
+                                </form>
+                            </div>
+                        <% } %>
+                    </div>
+
+                    <div class="col-12 col-lg-5">
+                        <div class="reserve-card">
+                            <div class="reserve-header">
+                                <div class="reserve-price">
+                                    <span>&#8377; <%= listing.price.toLocaleString("en-IN") %></span>
+                                    <small>night</small>
+                                </div>
+                                <p>Reserve your stay</p>
+                            </div>
+
+                            <div class="reserve-fields">
+                                <div class="reserve-field">
+                                    <label for="checkinDate">Check-in</label>
+                                    <input type="date" class="form-control" id="checkinDate">
+                                </div>
+                                <div class="reserve-field">
+                                    <label for="checkoutDate">Checkout</label>
+                                    <input type="date" class="form-control" id="checkoutDate">
+                                </div>
+                                <div class="reserve-field reserve-guests">
+                                    <label>Guests</label>
+                                    <select class="form-select">
+                                        <option>1 guest</option>
+                                        <option>2 guests</option>
+                                        <option>3 guests</option>
+                                        <option>4 guests</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn reserve-btn">Reserve</button>
+                            <p class="reserve-note" id="reserveMessage">Select dates to see your total</p>
+
+                            <div class="reserve-breakdown">
+                                <div>
+                                    <span>&#8377; <%= listing.price.toLocaleString("en-IN") %> x <span id="nightCount">0</span> nights</span>
+                                    <span id="nightCharge">&#8377; 0</span>
+                                </div>
+                                <div>
+                                    <span>Service fee</span>
+                                    <span id="serviceFee">&#8377; 0</span>
+                                </div>
+                                <div>
+                                    <span>Taxes</span>
+                                    <span id="taxFee">&#8377; 0</span>
+                                </div>
+                            </div>
+
+                            <div class="reserve-total">
+                                <span>Total</span>
+                                <span id="reserveTotal">&#8377; 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-8 mx-auto mb-3">
+
+        <% if (currUser) { %>
+
+            <hr>
+
+            <h4 class="mb-3">Leave a Review</h4>
+            <form method="post" action="/listings/<%= id %>/reviews" class="needs-validation"  novalidate>
+                <div >
+                    <label  for="no-rate" class="form-label">Rating</label>
+                    <fieldset class="starability-slot">
+                    <input type="radio" id="no-rate" class="input-no-rate" name="Review[rating]" value="1" checked aria-label="No rating." />
+                    <input type="radio" id="first-rate1" name="Review[rating]" value="1" />
+                    <label for="first-rate1" title="Terrible">1 star</label>
+                    <input type="radio" id="first-rate2" name="Review[rating]" value="2" />
+                    <label for="first-rate2" title="Not good">2 stars</label>
+                    <input type="radio" id="first-rate3" name="Review[rating]" value="3" />
+                    <label for="first-rate3" title="Average">3 stars</label>
+                    <input type="radio" id="first-rate4" name="Review[rating]" value="4" />
+                    <label for="first-rate4" title="Very good">4 stars</label>
+                    <input type="radio" id="first-rate5" name="Review[rating]" value="5" />
+                    <label for="first-rate5" title="Amazing">5 stars</label>
+                    </fieldset> 
+                </div>
+                <div class="mb-3">
+                    <label for="exampleFormControlTextarea1" class="form-label">Comments</label>
+                    <textarea
+                        class="form-control"
+                        id="exampleFormControlTextarea1"
+                        rows="5"
+                        name="Review[comment]"
+                        required></textarea>
+
+                    <div class="invalid-feedback">
+                        Please add some comments for the review.
+                    </div>
+                </div>
+
+                <button class="btn btn-outline-dark">Submit</button>
+            </form>
+
+        
+        <% } %>
+        
+
+
+        <%if(listing.reviews.length){%>
+            <hr>
+            <h4>All Reviews</h4>
+        <%}%>
+
+        <div class="row row-cols-1 row-cols-md-2 g-3 mt-3">
+            <% for (let review of listing.reviews) { %>
+
+                <div class="col">
+                <div class="card review-card h-100">
+                    <div class="card-body review-card-body">
+                        <h5 class="card-title">@<%=review.author.username%></h5>
+                        <p class="card-text starability-result" data-rating="<%= review.rating %>"></p>
+                        <p class="card-text"><%= review.comment %></p>
+                        <form
+                        class="mb-3 mt-3"
+                        method="post"
+                        action="/listings/<%= id %>/reviews/<%= review._id %>?_method=delete">
+                        <button class="card-text btn btn-dark">Delete</button>
+                    </form>
+                    </div>
+                </div>
+                </div>
+
+            <% } %>
+        </div>
+    </div>
+    <div class="col-12 col-lg-8 mx-auto mb-3">
+        <h4>Where You'll be</h4>
+        <div id="map"></div>
+    </div>
+</div>
+<script src="/js/map.js"></script>
+<script>
+    const listingPrice = <%= listing.price %>;
+    const checkinDate = document.querySelector("#checkinDate");
+    const checkoutDate = document.querySelector("#checkoutDate");
+    const reserveMessage = document.querySelector("#reserveMessage");
+    const nightCount = document.querySelector("#nightCount");
+    const nightCharge = document.querySelector("#nightCharge");
+    const serviceFee = document.querySelector("#serviceFee");
+    const taxFee = document.querySelector("#taxFee");
+    const reserveTotal = document.querySelector("#reserveTotal");
+    const currencyFormatter = new Intl.NumberFormat("en-IN");
+
+    const formatPrice = (amount) => `\u20b9 ${currencyFormatter.format(amount)}`;
+
+    const updateReserveTotal = () => {
+        if (checkinDate.value) {
+            checkoutDate.min = checkinDate.value;
+        }
+
+        const checkin = new Date(checkinDate.value);
+        const checkout = new Date(checkoutDate.value);
+        const oneDay = 24 * 60 * 60 * 1000;
+        const nights = Math.round((checkout - checkin) / oneDay);
+
+        if (!checkinDate.value || !checkoutDate.value) {
+            reserveMessage.innerText = "Select dates to see your total";
+            nightCount.innerText = "0";
+            nightCharge.innerText = formatPrice(0);
+            serviceFee.innerText = formatPrice(0);
+            taxFee.innerText = formatPrice(0);
+            reserveTotal.innerText = formatPrice(0);
+            return;
+        }
+
+        if (nights <= 0) {
+            reserveMessage.innerText = "Checkout date must be after check-in";
+            nightCount.innerText = "0";
+            nightCharge.innerText = formatPrice(0);
+            serviceFee.innerText = formatPrice(0);
+            taxFee.innerText = formatPrice(0);
+            reserveTotal.innerText = formatPrice(0);
+            return;
+        }
+
+        const stayCharge = listingPrice * nights;
+        const serviceCharge = Math.round(stayCharge * 0.12);
+        const taxCharge = Math.round(stayCharge * 0.18);
+        const totalCharge = stayCharge + serviceCharge + taxCharge;
+
+        reserveMessage.innerText = "You won't be charged yet";
+        nightCount.innerText = nights;
+        nightCharge.innerText = formatPrice(stayCharge);
+        serviceFee.innerText = formatPrice(serviceCharge);
+        taxFee.innerText = formatPrice(taxCharge);
+        reserveTotal.innerText = formatPrice(totalCharge);
+    };
+
+    checkinDate.addEventListener("change", updateReserveTotal);
+    checkoutDate.addEventListener("change", updateReserveTotal);
+</script>

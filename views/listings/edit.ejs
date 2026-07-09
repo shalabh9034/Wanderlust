@@ -1,0 +1,64 @@
+<% layout('/layouts/boilerplate.ejs') -%>
+    <div class="row">
+        <div class="col-12 col-md-10 col-lg-8 mx-auto">
+            
+            <h3 class="mt-3">Edit Your Listing</h3>
+            <form method="post" action="/listings/<%=id%>?_method=put" class="needs-validation" enctype="multipart/form-data" novalidate>
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text"  name="Listing[title]" id="title" class="form-control" value="<%=listing.title%>" required>
+                    <div class="invalid-feedback">Title is Required</div>
+                </div>
+                <div class="mb-3">
+                    <label for="desc" class="form-label">Description</label>
+                    <textarea name="Listing[description]" id="desc" class="form-control listing-description-input" rows="5" required><%= listing.description %></textarea>
+                    <div class="invalid-feedback">Description is Required</div>
+                </div>
+                <label class="form-label" for="img">Original Listing Image</label>
+                <div class="card mb-3 original-image-card">
+                     
+                     <img src="<%=listing.image.url%>" class="card-img-top edit-preview-img" id="img">
+                </div>
+                <div class="mb-3">
+                    <label  class="form-label" for="img">Image Link</label>
+                    <input type="file" name="Listing[image][url]" id="img" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="category">Category</label>
+                    <select class="form-select" id="category" name="Listing[category]" required>
+                        <option value="Room" <%= listing.category === "Room" ? "selected" : "" %>>Room</option>
+                        <option value="Iconic City" <%= listing.category === "Iconic City" ? "selected" : "" %>>Iconic City</option>
+                        <option value="Castle" <%= listing.category === "Castle" ? "selected" : "" %>>Castle</option>
+                        <option value="Mountain" <%= listing.category === "Mountain" ? "selected" : "" %>>Mountain</option>
+                        <option value="Pool" <%= listing.category === "Pool" ? "selected" : "" %>>Pool</option>
+                        <option value="Camping" <%= listing.category === "Camping" ? "selected" : "" %>>Camping</option>
+                        <option value="Villa" <%= listing.category === "Villa" ? "selected" : "" %>>Villa</option>
+                        <option value="Arctic" <%= listing.category === "Arctic" ? "selected" : "" %>>Arctic</option>
+                        <option value="Parks"  <%= listing.category === "Parks" ? "selected" : "" %>>Park</option>
+                        <option value="Domes"  <%= listing.category === "Domes" ? "selected" : "" %>>Domes</option>
+                    </select>
+</div>
+                <div class="row mb-3">
+                    <div class="price col-md-4">
+                        <label for="price" class="form-label">Price</label>
+                        <input type="number"  name="Listing[price]" id="price" class="form-control " value="<%=listing.price%>" required>
+                        <div class="invalid-feedback">Price should be valid!</div> 
+                    </div>
+                    <div class="country col-md-8">
+                        <label for="country" class="form-label">Country</label>
+                        <input type="text" name="Listing[country]" id="country" value="<%=listing.country%>"  class="form-control" required>
+                        <div class="invalid-feedback">Country name should be valid!</div>
+                    </div>
+
+                </div>
+                <div class="mb-3">
+                    <label   class="form-label" for="location">Location</label>
+                    <input type="text"  name="Listing[location]" id="location"  class="form-control" value="<%=listing.location%>" required>
+                    <div class="invalid-feedback">Location should be valid!</div>
+                </div>
+                <button class="btn btn-dark btn-color mt-3 mb-3">Edit </button>
+            </form>
+
+
+        </div>
+    </div>
